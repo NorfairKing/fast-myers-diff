@@ -353,13 +353,11 @@ getEditScriptBy eq old new = V.fromList $ DList.toList $ runST $ go old new 0 0
                         secondHalf <- go (sliceIx u upperN e) (sliceIx v upperM f) (i + u) (j + v)
                         pure (Just (firstHalf <> secondHalf))
                       else -- elif M > N:
-
                         if upperM > upperN
                           then do
                             -- return diff([],f[N:M],i+N,j+N)
                             Just <$> go V.empty (sliceIx upperN upperM f) (i + upperN) (j + upperN)
                           else -- elif M < N:
-
                             if upperM < upperN
                               then do
                                 --   return diff(e[M:N],[],i+M,j+M)
